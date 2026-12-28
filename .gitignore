@@ -1,0 +1,38 @@
+# Configuración local de los editores
+.idea/
+.vscode/
+*.iml
+*.swp
+*~
+
+# Sistema operativo y archivos temporales
+.DS_Store
+Thumbs.db
+Desktop.ini
+~$*
+.~lock.*#
+*.tmp
+*.log
+*.vpp.bak
+*.vpp.lck
+
+# Variables locales, credenciales y claves privadas
+.env
+.env.*
+!.env.example
+.pgpass
+pgpass.conf
+.pg_service.conf
+pg_service.conf
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Datos locales de PostgreSQL y pgAdmin
+pgdata/
+pgadmin4.db
+pgadmin4.db-*
+*.dump
+
+# Los modelos, scripts SQL, capturas e informes se incluyen en Git.
