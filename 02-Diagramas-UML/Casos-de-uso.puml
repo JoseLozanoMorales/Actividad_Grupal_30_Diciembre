@@ -1,0 +1,82 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontColor #12334B
+skinparam arrowColor #467084
+skinparam classBackgroundColor #F2F8FA
+skinparam classHeaderBackgroundColor #C4EAE4
+skinparam classBorderColor #26776F
+skinparam usecaseBackgroundColor #EBF7F5
+skinparam usecaseBorderColor #26776F
+skinparam noteBackgroundColor #FFF4D9
+skinparam noteBorderColor #C39443
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+hide circle
+left to right direction
+actor Visitante as V
+actor Usuario as U
+actor Administrador as A
+A --|> U
+rectangle "NotaChévere" {
+ package "Acceso y administración · RN01–RN03" {
+ (Registrarse) as Reg
+ (Iniciar sesión) as Login
+ (Recuperar contraseña) as Rec
+ (Consultar y gestionar cuentas) as Admin
+ }
+ package "Notas · RN04–RN07 y RN12–RN16" {
+ (Crear nota) as Crear
+ (Editar nota) as Editar
+ (Gestionar lista de verificación) as Lista
+ (Adjuntar imagen) as Img
+ (Gestionar recordatorios) as Recordar
+ (Archivar nota) as Arch
+ (Enviar nota a la papelera) as Del
+ (Consultar papelera) as Papelera
+ (Restaurar nota) as Rest
+ }
+ package "Organización y búsqueda · RN08–RN11" {
+ (Organizar notas en carpetas) as Carp
+ (Gestionar etiquetas de notas) as Eti
+ (Buscar por título o contenido) as Buscar
+ }
+ package "Sincronización y preferencias · RN17–RN19" {
+ (Elegir tema claro u oscuro) as Tema
+ (Registrar y consultar notas sin conexión) as Local
+ (Sincronizar notas con el servidor) as Sync
+ }
+}
+V -right- Reg
+V -right- Login
+V -right- Rec
+A -right- Admin
+U -right- Crear
+U -right- Editar
+U -right- Lista
+U -right- Img
+U -right- Recordar
+U -right- Arch
+U -right- Del
+U -right- Papelera
+U -right- Rest
+U -right- Carp
+U -right- Eti
+U -right- Buscar
+U -right- Tema
+U -right- Local
+U -right- Sync
+Img ..> Editar : <<extend>>\n[se selecciona una imagen]
+Lista ..> Editar : <<extend>>\n[tipo LISTA]
+note right of Sync
+ Al volver la conexión, se sincronizan
+ automáticamente los cambios pendientes.
+end note
+note right of Rest
+ Solo desde la papelera.
+ La nota vuelve a estar activa.
+end note
+@enduml
+

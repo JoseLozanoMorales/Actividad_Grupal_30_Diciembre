@@ -1,0 +1,77 @@
+@startuml
+title NotaChévere · Modelo entidad-relación
+skinparam shadowing false
+skinparam classBackgroundColor #F4FAFA
+skinparam classHeaderBackgroundColor #B8E8DC
+skinparam classBorderColor #20655E
+skinparam arrowColor #295675
+skinparam nodesep 60
+skinparam ranksep 75
+hide circle
+entity usuario {
+  * id : INTEGER <<PK>>
+  --
+  * correo : TEXT
+  * clave_hash : TEXT
+  * activo : BOOLEAN
+  * tema : VARCHAR(6)
+  * rol : VARCHAR(15)
+}
+entity carpeta {
+  * id : INTEGER <<PK>>
+  --
+  * usuario_id : INTEGER <<FK>>
+  * nombre : TEXT
+}
+entity etiqueta {
+  * id : INTEGER <<PK>>
+  --
+  * usuario_id : INTEGER <<FK>>
+  * nombre : TEXT
+}
+entity nota {
+  * id : INTEGER <<PK>>
+  --
+  * usuario_id : INTEGER <<FK>>
+    carpeta_id : INTEGER <<FK>>
+    titulo : TEXT
+    contenido : TEXT
+  * tipo : VARCHAR(5)
+  * estado : VARCHAR(10)
+  * modificada_en : TIMESTAMP
+}
+entity nota_etiqueta {
+  * nota_id : INTEGER <<PK>> <<FK>>
+  * etiqueta_id : INTEGER <<PK>> <<FK>>
+}
+entity item_lista {
+  * id : INTEGER <<PK>>
+  --
+  * nota_id : INTEGER <<FK>>
+  * texto : TEXT
+  * completado : BOOLEAN
+}
+entity imagen {
+  * id : INTEGER <<PK>>
+  --
+  * nota_id : INTEGER <<FK>>
+  * ruta : TEXT
+  * formato : TEXT
+}
+entity recordatorio {
+  * id : INTEGER <<PK>>
+  --
+  * nota_id : INTEGER <<FK>>
+  * fecha_hora : TIMESTAMP
+  * activo : BOOLEAN
+}
+usuario ||--o{ carpeta
+usuario ||--o{ etiqueta
+usuario ||--o{ nota
+carpeta |o--o{ nota
+nota ||--o{ nota_etiqueta
+etiqueta ||--o{ nota_etiqueta
+nota ||--o{ item_lista
+nota ||--o{ imagen
+nota ||--o{ recordatorio
+@enduml

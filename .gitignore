@@ -13,7 +13,7 @@ Desktop.ini
 .~lock.*#
 *.tmp
 *.log
-*.vpp.bak
+*.vpp.bak*
 *.vpp.lck
 
 # Variables locales, credenciales y claves privadas
@@ -34,5 +34,9 @@ pgdata/
 pgadmin4.db
 pgadmin4.db-*
 *.dump
+*.backup
 
 # Los modelos, scripts SQL, capturas e informes se incluyen en Git.
+
+# Capturas de trabajo locales. Las evidencias seleccionadas van en 08-Evidencias.
+/capturas/
